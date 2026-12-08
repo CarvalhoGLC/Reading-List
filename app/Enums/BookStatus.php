@@ -4,7 +4,7 @@ namespace App\Enums;
 
 enum BookStatus: string
 {
-    case WantToRead = 'want_to_read';
+    case WantToRead = 'want to read';
 
     // TODO 7: add the other two cases: Reading = 'reading' and Finished = 'finished'
     case Reading = 'reading';

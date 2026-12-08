@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Enums\BookStatus;
+use App\Models\Book;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -48,5 +50,33 @@ class BookController extends Controller
         // TODO 32: redirect to the route 'books.index' with a flash message
         //          'success' => 'Book added!' (see concept 21)
         return to_route('books.index')->with(['success' => 'Book added!']);
+    }
+
+    public function edit(Book $book): View
+    {
+        // TODO 40: authorize the 'update' ability on $book (see concept 34)
+        Gate::authorize('update', $book);
+        // TODO 41: return the view 'books.edit' passing $book and
+        //          'statuses' (BookStatus::cases())
+        return view('books.edit', ['book' => $book, 'statuses' => BookStatus::cases()]);
+    }
+    
+    public function update(Request $request, Book $book): RedirectResponse
+    {
+        // TODO 42: authorize the 'update' ability on $book
+        Gate::authorize('update', $book);
+        // TODO 43: validate with the same rules as store() and save in $data
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'author' => ['required', 'string', 'max:255'],
+            'status' => ['required', Rule::enum(BookStatus::class)],
+            'rating' => ['nullable', 'integer', 'between:1,5'],
+            'notes' => ['nullable', 'string'],
+        ]);
+        // TODO 44: update the book with the validated data
+        $book->update($data);
+        // TODO 45: redirect to the route 'books.index' with the flash
+        //          'success' => 'Book updated!'
+        return to_route('books.index')->with(['success' => 'Book updated!']);
     }
 }

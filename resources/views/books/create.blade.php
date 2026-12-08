@@ -9,16 +9,19 @@
 
     <form method="POST" action="{{ route('books.store') }}">
         @csrf
+        
         <label for="title">Title</label>
         <input type="text" id="title" name="title" value="{{ old('title') }}">
         @error('title')
             <p>{{ $message }}</p>
         @enderror
-
+        
+        <label for="author">Author</label>
         <input type="text" id="author" name="author" value="{{ old('author') }}">
         @error('author')
             <p>{{ $message }}</p>
         @enderror
+        
         <label for="status">Status</label>
         <select id="status" name="status">
             @foreach ($statuses as $status)

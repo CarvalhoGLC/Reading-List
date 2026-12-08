@@ -14,4 +14,11 @@ class BookPolicy
         //          (see concept 35)
         return $book->user_id === $user->id;
     }
+
+    public function delete(User $user, Book $book): bool
+    {
+        // TODO 51: same ownership rule as update(); return the comparison
+        //          directly, always returning a bool (see concept 35)
+        return $book->user_id === $user->id;
+    }
 }

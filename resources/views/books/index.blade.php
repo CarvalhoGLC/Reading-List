@@ -18,7 +18,14 @@
                 {{ $book->title }} by {{ $book->author }}
                 ({{ $book->status->value }})
                 {{ $book->rating ?? '-'}}
+    
                 <a href="{{ route('books.edit', $book) }}">Edit</a>
+                
+                <form method="POST" action="{{ route('books.destroy', $book) }}" onsubmit="return confirm('Delete this book?')" style="display: inline">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit">Delete</button>
+                </form>
             </li>
         @empty
             <li>

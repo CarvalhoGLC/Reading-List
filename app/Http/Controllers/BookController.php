@@ -79,4 +79,15 @@ class BookController extends Controller
         //          'success' => 'Book updated!'
         return to_route('books.index')->with(['success' => 'Book updated!']);
     }
+
+    public function destroy(Book $book): RedirectResponse
+    {
+        // TODO 52: authorize the 'delete' ability on $book (see concept 45)
+        Gate::authorize('delete', $book);
+        // TODO 53: delete the book (see concept 44)
+        $book->delete();
+        // TODO 54: redirect to the route 'books.index' with the flash
+        //          'success' => 'Book deleted!'
+        return to_route('books.index')->with(['success' => 'Book deleted!']);
+    }
 }
